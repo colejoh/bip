@@ -1,0 +1,223 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  padding: 16px;
+  user-select: none;
+  -webkit-app-region: drag;
+  overflow: hidden;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+button, input, a {
+  -webkit-app-region: no-drag;
+}
+
+/* --- Interval control --- */
+.interval-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.interval-row label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.interval-row input[type="number"] {
+  width: 64px;
+  padding: 4px 8px;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.interval-row input[type="number"]:focus {
+  outline: none;
+  border-color: #0071e3;
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.2);
+}
+
+.interval-row span {
+  color: #86868b;
+}
+
+.btn-primary {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  background: #0071e3;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #0077ed;
+}
+
+.btn-primary:active {
+  background: #006edb;
+}
+
+/* --- Status --- */
+.status {
+  font-size: 12px;
+  color: #86868b;
+  margin-bottom: 12px;
+}
+
+/* --- Entries --- */
+.entries-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #86868b;
+  margin-bottom: 8px;
+}
+
+.entries {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-app-region: no-drag;
+  border-top: 1px solid #d2d2d7;
+  padding-top: 8px;
+  min-height: 0;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  border-bottom: 1px solid #e8e8ed;
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry-time {
+  font-size: 11px;
+  color: #86868b;
+  margin-bottom: 2px;
+}
+
+.entry-text {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* --- Bottom actions --- */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d2d2d7;
+}
+
+.btn-ghost {
+  padding: 4px 10px;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  background: transparent;
+  color: #1d1d1f;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.btn-ghost:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* --- Empty state --- */
+.entries:empty::after {
+  content: 'No entries yet. Hit "Test notification" to try it out.';
+  display: block;
+  text-align: center;
+  color: #86868b;
+  font-size: 12px;
+  padding: 24px 0;
+}
+
+/* --- Dark mode --- */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1c1c1e;
+    color: #f5f5f7;
+  }
+
+  .interval-row input[type="number"] {
+    background: #2c2c2e;
+    border-color: #3a3a3c;
+    color: #f5f5f7;
+  }
+
+  .interval-row input[type="number"]:focus {
+    border-color: #0a84ff;
+    box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.3);
+  }
+
+  .interval-row span,
+  .status,
+  .entries-header,
+  .entry-time {
+    color: #98989d;
+  }
+
+  .btn-primary {
+    background: #0a84ff;
+  }
+
+  .btn-primary:hover {
+    background: #409cff;
+  }
+
+  .btn-ghost {
+    border-color: #3a3a3c;
+    color: #f5f5f7;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .entries {
+    border-top-color: #3a3a3c;
+  }
+
+  .entry {
+    border-bottom-color: #2c2c2e;
+  }
+
+  .actions {
+    border-top-color: #3a3a3c;
+  }
+
+  .entries:empty::after {
+    color: #98989d;
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>bip</title>
+  </head>
+  <body>
+    <div class="interval-row">
+      <label for="minutes">Check in every</label>
+      <input type="number" id="minutes" min="5" max="480" value="60" step="5" />
+      <span>min</span>
+      <button class="btn-primary" id="save-btn">Save</button>
+    </div>
+
+    <div class="status" id="status">Loading…</div>
+
+    <div class="entries-header">Recent notes</div>
+    <div class="entries" id="entries"></div>
+
+    <div class="actions">
+      <button class="btn-ghost" id="test-btn">Test notification</button>
+      <button class="btn-ghost" id="open-log-btn">Open log file</button>
+    </div>
+
+    <script type="module" src="/src/renderer/index.ts"></script>
+  </body>
+</html>
